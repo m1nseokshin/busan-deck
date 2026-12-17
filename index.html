@@ -1,83 +1,126 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>붐비는 곳 대신 분위기가 닮은 한적한 곳</title><link rel="icon" href="data:,">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="deck.css"><link rel="stylesheet" href="extra.css"></head><body><div id="stage">
+<link rel="preload" href="insight-data.js" as="script">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="deck.css"><link rel="stylesheet" href="extra.css"><link rel="stylesheet" href="motion.css"></head><body><div id="stage">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="glassDefs"></defs></svg>
 <div id="scene"><div id="gorb"><i class="ol"></i><i class="od"></i></div><canvas id="pf" width="1920" height="1080" aria-hidden="true"></canvas>
 
 <section data-tr="ripple@960,540" data-orb="960,540,1150,0" class="slide cover" data-sec="">
   <div class="ctitle" id="wm">붐비는 곳 대신<br>분위기가 닮은 한적한 곳</div>
-  <p class="csub" data-a="up" style="--d:.15s">관광 쏠림을 줄이는 여행지 매칭 서비스 제안</p>
+  <p class="csub" data-a="up" style="--d:.15s">부산의 주말 나들이를 위한 여행지 추천 서비스, 닮은곳</p>
   <div class="cinfo" data-a="up" style="--d:.3s"><span class="co">데이터리터러시의이해 기말발표</span><span class="me"><i>202466336</i>신민석</span></div>
 </section>
 
 <section data-tr="ripple@960,540" data-orb="960,540,1300,0" data-pf="dunes" class="slide" data-sec="Contents">
   <div class="abs" style="left:150px;top:150px"><div class="lab" data-a="up">Contents</div><div class="tocT" data-split style="--d:.1s">목차</div></div>
-  <div class="tocL"><div class="r" data-a="up" style="--d:0.35s"><small>01</small><b>Background</b><span>붐비는 서면과 센텀</span></div><div class="r" data-a="up" style="--d:0.43s"><small>02</small><b>Analysis</b><span>상관관계와 예측모델</span></div><div class="r" data-a="up" style="--d:0.51s"><small>03</small><b>Insight</b><span>상관관계와 인과관계</span></div><div class="r" data-a="up" style="--d:0.59s"><small>04</small><b>Conclusion</b><span>A/B 테스트</span></div><div class="r" data-a="up" style="--d:0.67s"><small>05</small><b>Solution</b><span>여행지 매칭 서비스 제안</span></div></div>
+  <div class="tocL"><div class="r" data-a="up" style="--d:0.35s"><small>01</small><b>Background</b><span>붐비는 서면과 센텀</span></div><div class="r" data-a="up" style="--d:0.43s"><small>02</small><b>Analysis</b><span>20대가 자주 찾는 동네</span></div><div class="r" data-a="up" style="--d:0.51s"><small>03</small><b>Insight</b><span>토요일 하차 예측과 대체지 선정</span></div><div class="r" data-a="up" style="--d:0.59s"><small>04</small><b>Experiment</b><span>추천 문구 A/B 테스트</span></div><div class="r" data-a="up" style="--d:0.67s"><small>05</small><b>Solution</b><span>여행지 매칭 서비스 제안</span></div></div>
 </section>
 
 <section data-tr="" data-orb="1720,150,760,.55" class="slide tone" data-sec="Background">
-  <div class="hd2"><div><div class="lab" data-a="up">Background</div><div class="h2" data-split style="--d:.1s">주말 서면은 사람으로 가득합니다</div></div></div>
-  <div class="hk" data-a="img" style="--d:.35s"><img src="img/seomyeon.jpg" alt="사람으로 가득한 서면 골목"></div>
-  <div class="hkr"><div class="k" data-a="up" style="--d:.5s">지하철 하차 인원, 평일 대비 토요일</div>
+  <div class="hd2"><div><div class="lab" data-a="up">Background</div><div class="h2" data-split style="--d:.1s">주말 서면과 센텀은 사람으로 가득합니다</div></div></div>
+  <div class="hk" data-a="img" style="--d:.35s"><video data-loop src="img/seomyeon.mp4" poster="img/seomyeon-poster.jpg" muted loop playsinline preload="auto" aria-label="사람으로 가득한 서면 골목"></video><video class="hk2" data-loop src="img/centum.mp4" poster="img/centum-poster.jpg" muted loop playsinline preload="auto" aria-label="센텀시티 신세계백화점 일대"></video><span class="hkt hk1">서면</span><span class="hkt hk2">센텀시티</span></div>
+  <div class="hkr"><div class="k" data-a="up" style="--d:.5s">하루 평균 하차 인원 · 평일 → 토요일</div>
     <div class="hs" data-a="up" style="--d:.6s"><p>서면역</p><b>+<span data-count="14">14</span>%</b><small>68,588명 → 78,507명</small></div>
-    <div class="hs" data-a="up" style="--d:.75s"><p>망미역</p><b class="l">−<span data-count="23">23</span>%</b><small>4,964명 → 3,818명</small></div></div>
+    <div class="hs" data-a="up" style="--d:.75s"><p>센텀시티역</p><b>+<span data-count="22">22</span>%</b><small>21,130명 → 25,807명</small></div></div>
 </section>
 
 <section data-tr="" data-orb="1720,900,700,.45" class="slide" data-sec="Analysis">
-  <div class="hd2"><div><div class="lab" data-a="up">Analysis</div><div class="h2" data-split style="--d:.1s">20대가 가장 많이 찾은<br>부산 동네는 서면입니다</div></div></div>
-  <div class="lf"><div class="fact" data-a="up" style="--d:.35s"><div class="k">기간</div><div class="v">2025.8~2026.7<small>월별 일평균</small></div></div>
-    <div class="fact" data-a="up" style="--d:.45s"><div class="k">대상</div><div class="v">206개 동<small>부산 전체</small></div></div>
-    <div class="fact" data-a="up" style="--d:.55s"><div class="k">서면이 1위를 한 달</div><div class="v"><span data-count="42">42</span>개월<small>43개월 중</small></div><div class="stk"><i style="flex:42;background:var(--ink);--d:.9s"></i><i style="flex:1;background:var(--l2);--d:1s"></i></div><div class="stl2"><span>2023.1</span><span>2026.7</span></div></div></div>
+  <div class="hd2"><div><div class="lab" data-a="up">Analysis</div><div class="h2" data-split style="--d:.1s">부산 206개 동 가운데<br>20대 방문 1위는 서면입니다</div></div></div>
+  <div class="lf"><div class="fact" data-a="up" style="--d:.35s"><div class="k">20대 하루 평균 방문 인구 · 월별 집계</div><div class="v">2025.8~2026.7<small>12개월</small></div></div>
+    <div class="fact" data-a="up" style="--d:.45s"><div class="k">상위 10개 동의 방문 인구 합계</div><div class="v"><span data-count="24.3" data-dec="1">24.3</span>%<small>206개 동 합계 기준</small></div></div>
+    <div class="fact" data-a="up" style="--d:.55s"><div class="k">부전2동이 1위였던 달</div><div class="v"><span data-count="42">42</span>개월<small>43개월 중</small></div><div class="stk"><i style="flex:42;background:var(--ink);--d:.9s"></i><i style="flex:1;background:var(--l2);--d:1s"></i></div><div class="stl2"><span>2023.1</span><span>2026.7</span></div></div></div>
   <div class="rows" id="rows"></div>
 </section>
 
-<section data-tr="ripple@960,540" data-orb="1450,570,1000,1" class="slide tone" data-sec="Analysis">
-  <div class="hd2"><div><div class="lab" data-a="up">Analysis</div><div class="h2" data-split style="--d:.1s">작년에 20대가 많이 간 동네에<br>올해도 많이 갑니다</div></div></div>
-  <div class="bign r996" data-a="up" style="--d:.4s"><span data-count="0.996" data-dec="3">0.996</span></div>
-  <div class="lf" style="top:720px;width:560px"><div class="fact" data-a="up" style="--d:.5s"><div class="k">상관계수</div><div class="v">1에 가까운 강한 관계<small>205개 동</small></div></div></div>
-  <div class="scp" data-a="fade" style="--d:.4s"><svg viewBox="0 0 800 760" id="sc" role="img" aria-label="205개 동의 작년과 올해 20대 방문 인구 산점도. 상관계수 0.996"></svg></div>
-</section>
-
-<section data-tr="ripple@960,540" data-orb="1720,900,700,.45" class="slide" data-sec="Analysis">
+<section data-tr="ripple@960,540" data-orb="1720,900,700,.45" class="slide tone" data-sec="Analysis">
   <div class="hd2"><div><div class="lab" data-a="up">Analysis</div><div class="h2" data-split style="--d:.1s">직장인과 카페가 많은 동네에<br>20대도 많이 갑니다</div></div></div>
-  <div class="bign r996" data-a="up" style="--d:.4s"><span data-count="78">78</span><small>%</small></div>
-  <div class="lf" style="top:720px;width:560px"><div class="fact" data-a="up" style="--d:.5s"><div class="k">예측모델의 설명력(R²)</div><div class="v">처음 보는 동네로 시험한 값</div></div></div>
-  <div class="wgt"><div class="k" data-a="up" style="--d:.35s">요인별 가중치와 95% 구간</div><svg viewBox="0 0 960 620" role="img" aria-label="예측모델 요인별 가중치. 직장 인구 0.19, 카페 0.10, 20대 주민 0.09, 숙박 0.07, 지하철 0.04, 음식점 0.01, 주점 0.01, 소매점 -0.05"><path class="g" d="M400 0V600"/><g data-a="fade" style="--d:0.45s"><text class="wl" x="0" y="46">직장 인구</text><rect class="wb m" x="400" y="25" width="336" height="26" rx="4"/><path class="we" d="M636 38H853M636 31v14M853 31v14"/><text class="wv" x="960" y="46" text-anchor="end">+0.19</text></g><g data-a="fade" style="--d:0.52s"><text class="wl" x="0" y="120">카페</text><rect class="wb m" x="400" y="99" width="170" height="26" rx="4"/><path class="we" d="M486 112H673M486 105v14M673 105v14"/><text class="wv" x="960" y="120" text-anchor="end">+0.10</text></g><g data-a="fade" style="--d:0.59s"><text class="wl" x="0" y="194">20대 주민</text><rect class="wb" x="400" y="173" width="163" height="26" rx="4"/><path class="we" d="M491 186H620M491 179v14M620 179v14"/><text class="wv" x="960" y="194" text-anchor="end">+0.09</text></g><g data-a="fade" style="--d:0.66s"><text class="wl" x="0" y="268">숙박</text><rect class="wb" x="400" y="247" width="119" height="26" rx="4"/><path class="we" d="M465 260H575M465 253v14M575 253v14"/><text class="wv" x="960" y="268" text-anchor="end">+0.07</text></g><g data-a="fade" style="--d:0.73s"><text class="wl" x="0" y="342">지하철 하차</text><rect class="wb" x="400" y="321" width="74" height="26" rx="4"/><path class="we" d="M432 334H517M432 327v14M517 327v14"/><text class="wv" x="960" y="342" text-anchor="end">+0.04</text></g><g data-a="fade" style="--d:0.80s"><text class="wl" x="0" y="416">음식점</text><rect class="wb" x="400" y="395" width="21" height="26" rx="4"/><path class="we" d="M300 408H526M300 401v14M526 401v14"/><text class="wv" x="960" y="416" text-anchor="end">+0.01</text></g><g data-a="fade" style="--d:0.87s"><text class="wl" x="0" y="490">주점</text><rect class="wb" x="400" y="469" width="16" height="26" rx="4"/><path class="we" d="M334 482H493M334 475v14M493 475v14"/><text class="wv" x="960" y="490" text-anchor="end">+0.01</text></g><g data-a="fade" style="--d:0.94s"><text class="wl" x="0" y="564">소매점</text><rect class="wb" x="306" y="543" width="94" height="26" rx="4"/><path class="we" d="M204 556H388M204 549v14M388 549v14"/><text class="wv" x="960" y="564" text-anchor="end">−0.05</text></g></svg></div>
+  <div class="bign r996" data-a="up" style="--d:.4s"><span data-count="0.78" data-dec="2">0.78</span></div>
+  <div class="lf" style="top:720px;width:560px"><div class="fact" data-a="up" style="--d:.5s"><div class="k">방문 규모의 차이를 설명한 정도 · R²</div><div class="v">릿지 회귀<small>학습에서 뺀 동네로 확인</small></div></div></div>
+  <div class="wgt"><div class="k" data-a="up" style="--d:.35s">20대 방문 인구와 관련된 요인별 가중치와 95% 구간</div><svg viewBox="0 0 960 620" role="img" aria-label="예측모델 요인별 가중치. 직장 인구 0.19, 카페 0.10, 20대 주민 0.09, 숙박 0.07, 지하철 0.04, 음식점 0.01, 주점 0.01, 소매점 -0.05"><path class="g" d="M400 0V600"/><g data-a="fade" style="--d:0.45s"><text class="wl" x="0" y="46">직장 인구</text><rect class="wb m" x="400" y="25" width="336" height="26" rx="4"/><path class="we" d="M636 38H853M636 31v14M853 31v14"/><text class="wv" x="960" y="46" text-anchor="end">+0.19</text></g><g data-a="fade" style="--d:0.52s"><text class="wl" x="0" y="120">카페</text><rect class="wb m" x="400" y="99" width="170" height="26" rx="4"/><path class="we" d="M486 112H673M486 105v14M673 105v14"/><text class="wv" x="960" y="120" text-anchor="end">+0.10</text></g><g data-a="fade" style="--d:0.59s"><text class="wl" x="0" y="194">20대 주민</text><rect class="wb" x="400" y="173" width="163" height="26" rx="4"/><path class="we" d="M491 186H620M491 179v14M620 179v14"/><text class="wv" x="960" y="194" text-anchor="end">+0.09</text></g><g data-a="fade" style="--d:0.66s"><text class="wl" x="0" y="268">숙박</text><rect class="wb" x="400" y="247" width="119" height="26" rx="4"/><path class="we" d="M465 260H575M465 253v14M575 253v14"/><text class="wv" x="960" y="268" text-anchor="end">+0.07</text></g><g data-a="fade" style="--d:0.73s"><text class="wl" x="0" y="342">지하철 하차</text><rect class="wb" x="400" y="321" width="74" height="26" rx="4"/><path class="we" d="M432 334H517M432 327v14M517 327v14"/><text class="wv" x="960" y="342" text-anchor="end">+0.04</text></g><g data-a="fade" style="--d:0.80s"><text class="wl" x="0" y="416">음식점</text><rect class="wb" x="400" y="395" width="21" height="26" rx="4"/><path class="we" d="M300 408H526M300 401v14M526 401v14"/><text class="wv" x="960" y="416" text-anchor="end">+0.01</text></g><g data-a="fade" style="--d:0.87s"><text class="wl" x="0" y="490">주점</text><rect class="wb" x="400" y="469" width="16" height="26" rx="4"/><path class="we" d="M334 482H493M334 475v14M493 475v14"/><text class="wv" x="960" y="490" text-anchor="end">+0.01</text></g><g data-a="fade" style="--d:0.94s"><text class="wl" x="0" y="564">소매점</text><rect class="wb" x="306" y="543" width="94" height="26" rx="4"/><path class="we" d="M204 556H388M204 549v14M388 549v14"/><text class="wv" x="960" y="564" text-anchor="end">−0.05</text></g></svg></div>
 </section>
 
 <section data-tr="ripple@960,540" data-orb="960,1040,1250,.45" class="slide dark" data-sec="Insight">
-  <div class="hd2"><div><div class="lab" data-a="up">Insight</div><div class="h2" data-split style="--d:.1s">인기가 원인인지는<br>상관관계만으로 알 수 없습니다</div></div></div>
-  <svg class="cz" viewBox="0 0 1620 560" role="img" aria-label="인기가 방문을 늘리는 경우와, 교통과 상권이 인기와 방문을 함께 만드는 경우">
-    <defs><marker id="ah" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L10 6L1 11" fill="none" stroke="#f2f2f0" stroke-width="2"/></marker></defs>
-    <g data-a="fade" style="--d:.4s"><text class="ct" x="0" y="34">인기가 원인</text><path class="cl" d="M0 62H740"/>
-      <rect class="bx" x="0" y="240" width="270" height="130" rx="20"/><text class="bt2" x="135" y="317">인기</text>
-      <rect class="bx f" x="470" y="240" width="270" height="130" rx="20"/><text class="bt2 k" x="605" y="317">20대 방문</text>
-      <path class="ar" d="M284 305H456" marker-end="url(#ah)"/></g>
-    <g data-a="fade" style="--d:.8s" ><text class="ct" x="880" y="34">다른 요인이 원인</text><path class="cl" d="M880 62H1620"/>
-      <rect class="bx" x="1115" y="120" width="270" height="130" rx="20"/><text class="bt2" x="1250" y="197">지하철 · 카페</text>
-      <rect class="bx" x="880" y="400" width="270" height="130" rx="20"/><text class="bt2" x="1015" y="477">인기</text>
-      <rect class="bx f" x="1350" y="400" width="270" height="130" rx="20"/><text class="bt2 k" x="1485" y="477">20대 방문</text>
-      <path class="ar" d="M1185 262L1080 388" marker-end="url(#ah)"/><path class="ar" d="M1315 262L1420 388" marker-end="url(#ah)"/><path class="ar ds" d="M1164 465H1336"/><text class="cn s" x="1440" y="276">상관계수</text><text class="cn" x="1440" y="314">카페 <tspan>0.80</tspan></text><text class="cn" x="1440" y="352">지하철 <tspan>0.40</tspan></text></g>
-  </svg>
+  <div class="hd2"><div><div class="lab" data-a="up">Insight</div><div class="h2" data-split style="--d:.1s">서면의 20대 방문 인구는<br>두 해 모두 추정치의 약 3배였습니다</div></div></div>
+  <div class="iz-l"><div class="iz-n" data-a="up" style="--d:.35s"><span data-count="3.14" data-dec="2">3.14</span><small>배</small></div>
+    <p class="iz-period">부전2동 · 2025년 8월~2026년 7월</p>
+    <div class="fact" data-a="up" style="--d:.5s"><div class="k">205개 동의 두 기간 방문 규모 비교</div><div class="v"><span id="izV">8개 요인을 고려한 뒤</span><small>상관계수 <span id="izN">0.96</span></small></div></div>
+    <div class="fact" data-a="up" style="--d:.6s"><div class="k">서비스 가설</div><div class="v">같은 활동을 할 수 있다면<br>다른 동네도 고를 수 있습니다</div></div></div>
+  <div class="iz-c" data-a="fade" style="--d:.4s">
+    <div id="period-summary">
+      <p>부전2동의 추정치 대비 실제 20대 방문 인구</p>
+      <div>2024년 8월~2025년 7월<strong>3.16배</strong></div>
+      <div>2025년 8월~2026년 7월<strong>3.14배</strong></div>
+    </div>
+    <svg viewBox="0 0 800 760" id="izS" role="img" aria-label="부산 205개 동의 2024.8~2025.7과 2025.8~2026.7 20대 방문 인구 산점도. 그대로 비교하면 상관계수 0.996, 직장 인구·카페 등 8개 요인으로 설명되는 부분을 빼도 0.96. 부전2동은 두 해 모두 추정치의 약 3배다"></svg></div>
 </section>
 
-<section data-tr="ripple@960,540" data-orb="180,180,620,.4" class="slide" data-sec="Conclusion">
-  <div class="hd2"><div><div class="lab" data-a="up">Conclusion · A/B Test</div><div class="h2" data-split style="--d:.1s">방문 인구만 넣고 빼서<br>인기의 영향을 확인합니다</div></div></div>
-  <div class="lf" style="top:400px;width:620px"><div class="fact" data-a="up" style="--d:.35s"><div class="k">바꾼 것</div><div class="v">20대 방문 인구 표시</div></div>
-    <div class="fact" data-a="up" style="--d:.45s"><div class="k">똑같이 둔 것</div><div class="v">장소 · 설명 · 화면<small>이름은 가림</small></div></div>
-    <div class="fact" data-a="up" style="--d:.55s"><div class="k">재는 것</div><div class="v">방문 인구가 많은 동네를 고른 비율</div></div></div>
-  <div class="phs"><figure data-a="up" style="--d:.45s"><figcaption>A안</figcaption><div class="xp" id="pa"></div></figure><figure data-a="up" style="--d:.6s"><figcaption>B안</figcaption><div class="xp" id="pb"></div></figure></div>
+
+<section data-tr="ripple@960,540" data-orb="1720,900,700,.45" class="slide tone forecast" data-sec="Prediction">
+  <div class="hd2"><div><div class="lab" data-a="up">Prediction</div>
+    <div class="h2" data-split>최근 4주 평균으로 예측하니<br>토요일 하차 인원의 오차가 줄었습니다</div>
+  </div></div>
+  <div class="lf fc-l">
+    <div class="fact" data-a="up" style="--d:.3s"><div class="k">지난주만 썼을 때보다</div><div class="fc-big" id="gain">22.6%</div><div class="fc-sub">평균 오차가 줄었습니다</div></div>
+    <div class="fact" data-a="up" style="--d:.45s"><div class="k">2026년 9~10월 토요일 9일 · 108개 역 · 08~22시</div><div class="v"><span data-count="13608">13,608</span>건<small>역별로 한 시간씩 나눠 비교</small></div></div>
+  </div>
+  <div class="ch7">
+    <div class="k" data-a="up" style="--d:.35s">한 시간 동안 역에서 내린 인원과 예측값의 평균 차이</div>
+    <div id="forecast-bars"></div>
+  </div>
 </section>
 
-<section data-tr="" data-orb="1720,900,700,.45" class="slide" data-sec="Conclusion">
-  <div class="hd2"><div><div class="lab" data-a="up">Conclusion · A/B Test</div><div class="h2" data-split style="--d:.1s">A/B 테스트 결과 입력 전</div></div></div>
-  <div class="res" data-a="up" style="--d:.35s"><div class="rr"><b>A안</b><span>방문 인구 없음</span><div class="rbar"></div><em>–%</em></div><div class="rr"><b>B안</b><span>방문 인구 표시</span><div class="rbar"></div><em>–%</em></div></div>
-  <div class="resf"><div class="fact" data-a="up" style="--d:.5s"><div class="k">참가자</div><div class="v">–명</div></div><div class="fact" data-a="up" style="--d:.6s"><div class="k">두 안의 차이</div><div class="v">–%p</div></div><div class="fact" data-a="up" style="--d:.7s"><div class="k">95% 신뢰구간</div><div class="v">– ~ –%p</div></div></div>
+<section data-tr="ripple@960,540" data-orb="1600,900,680,.4" class="slide matching" data-sec="Matching">
+  <div class="hd2"><div><div class="lab" data-a="up">Matching</div>
+    <div class="h2" data-split>서면 대신 갈 카페 골목은<br>이동 범위에 따라 달라집니다</div>
+  </div></div>
+  <div class="lf mt-l">
+    <div class="fact" data-a="up" style="--d:.3s"><div class="k">서면역에서 이동할 수 있는 거리</div>
+      <div class="limits" data-int role="group" aria-label="최대 이동 정거장 수">
+        <button type="button" data-limit="5" aria-pressed="false">5정거장 이내</button>
+        <button type="button" data-limit="10" aria-pressed="true">10정거장 이내</button>
+      </div></div>
+    <div class="fact mt-pick" data-a="up" style="--d:.45s" aria-live="polite">
+      <div class="mt-name" id="choice"></div>
+      <p id="reason"></p>
+      <p id="observed"></p>
+    </div>
+  </div>
+  <div class="ch8">
+    <div class="k" data-a="up" style="--d:.35s">2026년 10월 31일 토요일 낮 12~1시 · 역별 예상 하차 인원</div>
+    <div id="options"></div>
+    <p class="scope" data-a="up" style="--d:.9s">이동 범위 안에서 예상 하차 인원이 가장 적은 역을 고릅니다.<br>카페의 빈자리와 대기 시간은 현장 확인이 필요합니다.</p>
+  </div>
+</section>
+
+<section data-tr="ripple@960,540" data-orb="180,180,620,.4" class="slide" data-sec="Experiment">
+  <div class="hd2"><div><div class="lab" data-a="up">Experiment · A/B Test</div><div class="h2" data-split style="--d:.1s">두 동네의 공통점을 설명한<br>한 문장의 효과를 살펴봅니다</div></div></div>
+  <div class="lf" style="top:400px;width:680px"><div class="fact" data-a="up" style="--d:.35s"><div class="k">01 가설</div><div class="v">공통점을 알면 대체지를 더 고른다<small style="display:block;margin:8px 0 0">두 그룹에 같은 장소와 20대 방문 인구를 제시</small></div></div>
+    <div class="fact" data-a="up" style="--d:.45s"><div class="k">02 실험 조건</div><div class="v">A/B 무작위 배정<small style="display:block;margin:8px 0 0">각자 같은 여행지 6쌍 비교 · B안에만 추천 근거 표시</small></div></div>
+    <div class="fact" data-a="up" style="--d:.55s"><div class="k">03 비교 지표</div><div class="v">대체지 선택률<small style="display:block;margin:8px 0 0">참가자별 6회 중 대체지를 선택한 비율 비교</small></div></div></div>
+  <div class="phs"><figure data-a="up" style="--d:.45s"><figcaption>A안 · 기본 여행지 정보</figcaption><div class="xp" id="pa"></div></figure><figure data-a="up" style="--d:.6s"><figcaption>B안 · 추천 근거 추가</figcaption><div class="xp" id="pb"></div></figure></div>
+</section>
+
+<section data-tr="" data-orb="1720,900,700,.45" class="slide" data-sec="Experiment">
+  <div class="hd2"><div><div class="lab" data-a="up">Experiment · A/B Result</div><div class="h2" data-split style="--d:.1s">추천 근거를 더해도<br>대체지 선택률은 비슷했습니다</div></div></div>
+  <div class="res" style="top:390px" role="img" aria-label="대체지 선택률. A안 8명 47.9%, B안 4명 45.8%">
+    <div class="rr" data-a="up" style="--d:.35s"><b>A안</b><span>기본 여행지 정보<br>8명</span><div class="rbar"><i data-a="line" style="--d:.55s;width:47.9%;transform-origin:left"></i></div><em>47.9%</em></div>
+    <div class="rr" data-a="up" style="--d:.45s"><b>B안</b><span>추천 근거 추가<br>4명</span><div class="rbar"><i class="hi" data-a="line" style="--d:.65s;width:45.8%;transform-origin:left"></i></div><em>45.8%</em></div>
+  </div>
+  <div class="resf" style="top:730px">
+    <div class="fact" data-a="up" style="--d:.6s"><div class="k">선택률 차이 · B − A</div><div class="v">−2.1%p<small style="display:block;margin:8px 0 0">6회 중 평균 2.88회 → 2.75회</small></div></div>
+    <div class="fact" data-a="up" style="--d:.7s"><div class="k">95% 신뢰구간</div><div class="v">−16.7 ~ +12.5%p<small style="display:block;margin:8px 0 0">구간에 0이 들어가 차이가 분명하지 않음</small></div></div>
+    <div class="fact" data-a="up" style="--d:.8s"><div class="k">화면 결정</div><div class="v">이유는 펼쳐 보게<small style="display:block;margin:8px 0 0">카드에는 기본 정보를 먼저 보여 줍니다</small></div></div>
+  </div>
 </section>
 
 <section data-tr="ripple@960,540" data-orb="380,600,1250,.8" data-pf="dust" class="slide dark" data-sec="Solution">
-  <div class="hd2"><div><div class="lab" data-a="up">Solution</div><div class="h2" data-split style="--d:.1s">닮은곳은 붐비는 곳과 닮은<br>한적한 곳을 짝지어 줍니다</div></div></div>
-  <div class="fl"><div class="r" data-a="up" style="--d:.4s"><small>01</small><b>검색</b><span>가고 싶은 곳과 날짜를 넣습니다</span></div><div class="r" data-a="up" style="--d:.5s"><small>02</small><b>혼잡 예보</b><span>그날 붐빌지 미리 보여 줍니다</span></div><div class="r" data-a="up" style="--d:.6s"><small>03</small><b>1:1 연결</b><span>분위기가 비슷한 한적한 곳을 하나 고릅니다</span></div><div class="r" data-a="up" style="--d:.7s"><small>04</small><b>추천 바꾸기</b><span>추천한 곳도 붐비면 다른 곳으로 바꿉니다</span></div></div>
-  <div class="phs" style="right:240px"><div class="xp" id="ap" data-a="up" style="--d:.5s"></div></div>
+  <div class="hd2"><div><div class="lab" data-a="up">Solution</div><div class="h2" data-split style="--d:.1s">닮은곳은 하고 싶은 일을<br>다른 동네에서도 이어 줍니다</div></div></div>
+  <div class="fl">
+    <div class="r" data-a="up" style="--d:.4s"><small>01</small><b>계획</b><span>서면에서 토요일 낮에 카페 가기</span></div>
+    <div class="r" data-a="up" style="--d:.5s"><small>02</small><b>예측</b><span>서면역에 몇 명이 내릴지 살펴봅니다</span></div>
+    <div class="r" data-a="up" style="--d:.6s"><small>03</small><b>이동</b><span>연산역에서 갈아타고 망미역까지 7정거장</span></div>
+    <div class="r" data-a="up" style="--d:.7s"><small>04</small><b>비교</b><span>두 곳의 공통점과 예상 하차 인원을 봅니다</span></div>
+  </div>
+  <div class="aps" data-act="all"><div class="apw" data-a="up" style="--d:.45s"><div class="xp" id="ap1"></div></div><div class="apw" data-a="up" style="--d:.6s"><div class="xp" id="ap2"></div></div><div class="apw" data-a="up" style="--d:.75s"><div class="xp" id="ap3"></div></div></div>
 </section>
 
 <section data-tr="" data-orb="960,560,1250,1" class="slide close" data-sec="">
@@ -86,24 +129,29 @@
 </section>
 
 <section data-tr="" data-orb="1700,200,700,.4" class="slide" data-sec="References">
-  <div class="hd2"><div><div class="lab" data-a="up">References</div><div class="h2" data-split style="--d:.1s">출처</div></div></div>
-  <div class="bd rf" style="grid-template-columns:1fr 1fr"><div data-a="up" style="--d:.3s"><div class="bdh"><b>데이터</b><small>&nbsp;</small></div><ol><li><b>일별 행정동 연령 생활인구 월별 일평균</b>부산광역시 빅데이터웨이브, 2023년 1월~2026년 7월. 그 동에 살거나 직장이 있는 사람을 뺀 20대 방문 인구</li><li><b>시간대별 승하차인원, 도시철도역사정보</b>부산교통공사, 2026년 1~10월</li><li><b>상가(상권)정보</b>소상공인시장진흥공단, 2026년 9월</li><li><b>망미단길 소개 기사</b>하퍼스 바자, harpersbazaar.co.kr/article/70224</li></ol></div>
-  <div data-a="up" style="--d:.4s"><div class="bdh"><b>사진</b><small>Wikimedia Commons</small></div><ol><li><b>서면 골목</b>Christophe95, CC BY-SA 4.0</li></ol></div></div>
+  <div class="hd2"><div><div class="lab" data-a="up">References</div><div class="h2" data-split style="--d:.1s">분석 방법과 출처</div></div></div>
+  <div class="bd rf" data-int style="grid-template-columns:1fr 1fr">
+    <div data-a="up" style="--d:.3s"><div class="bdh"><b>공공데이터</b></div><ol>
+      <li><a href="https://www.data.go.kr/data/15142760/fileData.do"><b>부산광역시 · 행정동 연령별 생활인구 ↗</b></a>2023년 1월~2026년 7월 · 주거지와 직장지를 제외한 20대 방문 인구</li>
+      <li><a href="https://www.data.go.kr/data/3057229/fileData.do"><b>부산교통공사 · 시간대별 승하차 인원 ↗</b></a>2026년 1~10월 · 역별 전 연령 하차 인원</li>
+      <li><a href="https://www.data.go.kr/data/15043686/fileData.do"><b>부산교통공사 · 도시철도역사정보 ↗</b></a>역 좌표와 노선 · 2021년 2월 기준</li>
+      <li><a href="https://www.data.go.kr/data/15083033/fileData.do"><b>소상공인시장진흥공단 · 상가 정보 ↗</b></a>부산 지역 업종과 좌표 · 2026년 9월 기준</li>
+    </ol></div>
+    <div data-a="up" style="--d:.4s"><div class="bdh"><b>여행지 · 연구 · 시각 자료</b></div><ol>
+      <li><b>한국관광공사 · 대한민국 구석구석</b><a href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=c2d59396-b687-48ed-a650-8c56197574d0">망미단길 ↗</a> · <a href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=403df489-e1d4-4422-9156-250f36281594">전포카페거리 ↗</a> · <a href="https://www.suyeong.go.kr/down/alley_0001_down.pdf">수영구청 · 수영·망미 골목 한 바퀴 ↗</a></li>
+      <li><a href="https://doi.org/10.3390/ijerph20085441"><b>관광 정보가 여행객 분산에 미치는 영향 ↗</b>Mitas 외, 2023 · Tell Me Where to Go</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Seomyeon.jpg"><b>서면 골목 · Christophe95 ↗</b></a>CC BY-SA 4.0 · 원본 사진을 자르고 Google Flow로 움직임 추가</li>
+      <li><b>부산관광아카이브 · 망미단길, 신세계백화점센텀시티점</b>공공누리 제1유형 · 원본 사진을 자르고 Google Flow로 움직임 추가</li>
+      <li><a href="https://www.openstreetmap.org/copyright"><b>지도 · OpenStreetMap contributors ↗</b>ODbL</a></li>
+    </ol></div>
+  </div>
 </section>
 </div><canvas id="fx" width="1920" height="1080"></canvas>
 <div id="chrome"><div class="tl"><span id="cSec"></span></div><div class="tr">데이터리터러시의이해 기말발표</div><div class="br" id="cNum"></div><div class="bar" id="cBar"></div></div></div>
 <script>{
-const P=[["부전2동", "서면", 5994], ["대연3동", "", 3166], ["대저2동", "김해공항", 3063], ["장전2동", "", 2470], ["전포1동", "", 2398], ["우2동", "", 2284], ["우1동", "", 2215], ["민락동", "", 2174], ["중1동", "", 1996], ["광안2동", "", 1908], ["전포2동", "", 1733], ["하단2동", "", 1667], ["부전1동", "", 1646], ["망미1동", "망미단길", 402]];
+const P=[["부전2동", "서면", 5994], ["대연3동", "", 3166], ["대저2동", "김해공항", 3063], ["장전2동", "", 2470], ["전포1동", "", 2398], ["우2동", "", 2284], ["우1동", "", 2215], ["민락동", "", 2174], ["중1동", "", 1996], ["광안2동", "", 1908], ["전포2동", "", 1733], ["하단2동", "", 1667], ["부전1동", "", 1646], ["망미1동", "설문 비교 지역", 402]];
 const id=x=>document.getElementById(x),man=n=>n.toLocaleString('ko-KR')+'명';
 id('rows').innerHTML=P.map((p,i)=>`<div class="br2${i<1||i===13?' top':''}${i===13?' cut':''}" data-a="fade" style="--d:${(.35+i*.04).toFixed(2)}s"><span class="t">${p[0]}${p[1]?`<small>${p[1]}</small>`:""}</span><div class="tr"><i style="--v:${(p[2]/P[0][2]).toFixed(4)};--d:${(.5+i*.04).toFixed(2)}s"></i></div><span class="v">${man(p[2])}</span></div>`).join('');
-const Q=[["수정4동",29,30],["영선1동",32,33],["금성동",42,40],["수정5동",45,43],["동대신2동",50,54],["감천2동",51,45],["연산3동",55,68],["서1동",55,54],["남부민1동",56,51],["반여3동",63,51],["신선동",67,62],["영주1동",69,73],["덕천3동",76,95],["가락동",84,81],["감만2동",94,70],["명장2동",95,96],["철마면",95,88],["초장동",97,97],["청학1동",100,100],["부곡1동",103,124],["서대신3동",105,126],["모라3동",106,93],["강동동",107,185],["초량6동",115,45],["복산동",117,111],["봉래2동",123,122],["서3동",127,110],["수정2동",129,144],["선두구동",130,84],["영주2동",131,131],["괴정2동",134,114],["반송2동",134,123],["서2동",144,130],["충무동",151,152],["주례3동",151,155],["봉래1동",158,176],["구평동",159,146],["동광동",164,179],["동대신1동",169,165],["반여4동",174,212],["반송1동",175,175],["수정1동",177,173],["좌천동",180,161],["당감2동",182,169],["당감4동",191,171],["범일1동",192,187],["동삼3동",194,179],["영선2동",197,192],["연지동",198,231],["문현1동",199,215],["서대신4동",200,232],["괴정4동",202,178],["대연4동",206,243],["감천1동",207,197],["문현4동",210,230],["만덕1동",211,199],["감만1동",211,203],["대연6동",213,215],["덕포1동",214,216],["남부민2동",216,221],["반여2동",218,176],["용호3동",222,241],["보수동",223,220],["금사회동동",224,192],["명장1동",224,215],["부곡4동",225,218],["거제4동",231,197],["아미동",236,252],["만덕3동",236,214],["구포3동",238,224],["신평1동",242,291],["광복동",248,234],["망미2동",252,226],["좌3동",263,255],["청학2동",267,240],["다대2동",275,246],["우암동",283,347],["신평2동",283,297],["엄궁동",288,273],["용호4동",294,285],["만덕2동",295,297],["장림1동",297,281],["연산8동",298,298],["재송2동",306,316],["청룡노포동",308,305],["가덕도동",309,293],["가야2동",313,293],["개금3동",315,305],["삼락동",321,307],["구포2동",332,326],["화명2동",333,291],["서대신1동",333,326],["대청동",336,315],["당감1동",338,350],["부민동",340,335],["안락1동",343,318],["주례1동",350,347],["사직3동",350,346],["괴정3동",371,351],["덕천1동",372,359],["괴정1동",372,328],["모라1동",374,358],["용호2동",376,390],["부암3동",378,366],["문현2동",385,396],["초읍동",386,436],["구서1동",388,384],["초량1동",390,409],["연산1동",392,383],["범일5동",395,368],["용당동",397,394],["덕포2동",402,414],["명지2동",403,408],["망미1동",406,402],["부곡3동",408,434],["대저1동",409,393],["금곡동",415,396],["범천2동",424,405],["장림2동",425,388],["수영동",427,433],["하단1동",428,404],["안락2동",428,423],["대연5동",441,477],["거제2동",443,477],["부곡2동",448,434],["온천2동",449,457],["다대1동",449,429],["구포1동",450,430],["학장동",455,390],["남항동",471,490],["동삼1동",494,511],["개금2동",495,528],["감전동",498,444],["연산6동",503,434],["부암1동",509,470],["연산9동",512,493],["남천2동",515,525],["중2동",520,501],["개금1동",533,654],["우3동",534,552],["동대신3동",539,533],["양정2동",549,584],["좌2동",555,585],["반여1동",555,496],["수민동",565,517],["광안1동",566,551],["범일2동",601,563],["용호1동",603,586],["광안4동",614,639],["사직1동",619,565],["초량2동",627,563],["좌4동",642,674],["장안읍",652,581],["거제1동",660,697],["동삼2동",668,745],["당리동",681,652],["재송1동",712,714],["암남동",716,733],["문현3동",719,636],["일광읍",728,741],["연산5동",734,784],["광안3동",760,753],["남천1동",768,765],["남산동",769,695],["양정1동",770,806],["좌1동",771,628],["거제3동",776,762],["정관읍",837,864],["부평동",841,799],["화명3동",849,794],["사직2동",897,812],["남포동",901,834],["주례2동",928,977],["명지1동",932,930],["구서2동",948,1005],["화명1동",958,909],["연산4동",960,904],["연산2동",1002,962],["덕천2동",1023,867],["가야1동",1025,1074],["온천1동",1031,1067],["장전1동",1034,1154],["범천1동",1047,1055],["중앙동",1082,995],["녹산동",1134,1070],["대연1동",1190,1108],["송정동",1250,1184],["온천3동",1320,1210],["초량3동",1354,1499],["명륜동",1425,1329],["하단2동",1612,1667],["괘법동",1710,1572],["전포2동",1720,1733],["기장읍",1742,1604],["부전1동",1746,1646],["중1동",1868,1996],["광안2동",2029,1908],["전포1동",2211,2398],["우2동",2272,2284],["장전2동",2357,2470],["민락동",2376,2174],["우1동",2481,2215],["대저2동",2888,3063],["대연3동",3006,3166],["부전2동",6264,5994]];
-{const lo=Math.log10(25),hi=Math.log10(8000),X=v=>90+(Math.log10(v)-lo)/(hi-lo)*690,Y=v=>670-(Math.log10(v)-lo)/(hi-lo)*650;let h='';
-for(const t of [100,1000])h+=`<path class="g" d="M90 ${Y(t)}H780M${X(t)} 20V670"/><text class="ax" x="78" y="${Y(t)+7}" text-anchor="end">${t.toLocaleString()}</text><text class="ax" x="${X(t)}" y="700" text-anchor="middle">${t.toLocaleString()}</text>`;
-h+='<path class="g b" d="M90 20V670H780"/><text class="al" x="435" y="744" text-anchor="middle">2024.8~2025.7 일평균(명)</text><text class="al" transform="translate(14 345) rotate(-90)" text-anchor="middle">2025.8~2026.7 일평균(명)</text>';
-const nm=q=>q[0]==='부전2동'||q[0]==='망미1동';for(const q of [...Q.filter(q=>!nm(q)),...Q.filter(nm)]){const m={'부전2동':'서면','망미1동':'망미1동'}[q[0]];h+=`<circle class="p${m?' m':''}" cx="${X(q[1]).toFixed(1)}" cy="${Y(q[2]).toFixed(1)}" r="${m?11:6}"><title>${q[0]} ${q[1].toLocaleString()}명 → ${q[2].toLocaleString()}명</title></circle>`;if(m)h+=`<text class="pl" x="${X(q[1])+(m==='서면'?-22:24)}" y="${Y(q[2])+(m==='서면'?4:26)}" text-anchor="${m==='서면'?'end':'start'}">${m}</text>`}
-id('sc').innerHTML=h}
-const G='background-image:url(img/seomyeon.jpg)',C='background-image:url(img/mangmi.svg)';
-const pick=b=>`<div class="xs nm"><div class="xq">이번 겨울방학 주말에 갈 동네를 하나 골라 주세요</div>${[['가','골목 카페 · 맛집','5,994명'],['나','골목 카페 · 책방','402명']].map(c=>`<div class="xc"><div class="xr">${c[0]} 동네</div><div class="xd">${c[1]}</div><div class="xl${b?' hi':''}"><span>${b?'20대 방문 인구':'지역'}</span><b>${b?c[2]:'부산'}</b></div><div class="xb">여기로 고르기</div></div>`).join('')}</div>`;
+const pick=b=>`<div class="xs survey-preview"><div class="sp-progress">1 / 6</div><div class="xq">이번 주말에<br>갈 곳을 하나 골라 주세요</div><div class="sp-plan"><span>원래 여행 계획</span><b>서면 · 골목 카페를 즐기기</b></div><div class="sp-sub">이동 시간과 비용은 같다고 생각해 주세요.</div>${b?'<div class="sp-match hi"><span>추천 근거</span><b>두 동네 모두 골목 카페를 즐길 수 있어요.</b></div>':''}<div class="sp-pairs">${[['서면','골목 카페 · 맛집','5,994명'],['망미단길','골목 카페 · 책방','402명']].map(c=>`<div class="xc"><div class="xr">${c[0]}</div><div class="xd">${c[1]}</div><div class="xl"><span>20대 일평균 방문</span><b>${c[2]}</b></div><div class="xb">여기로 고르기</div></div>`).join('')}</div><div class="sp-source">2025.8~2026.7 행정동 일평균 기준</div></div>`;
 id('pa').innerHTML=pick(0);id('pb').innerHTML=pick(1);
-id('ap').innerHTML=`<div class="xs"><div class="xn">닮은곳</div><div class="xf">서면<i>12월 26일 토요일</i></div><div class="xc"><div class="xi" style="${G}"></div><div class="xr">서면<span class="xt f">붐빔</span></div></div><div class="xj">분위기가 비슷한 한적한 곳</div><div class="xc"><div class="xi g" style="${C}"></div><div class="xr">망미단길<span class="xt">여유</span></div><div class="xd">골목 카페 · 책방</div></div></div>`;
-}</script><script src="engine.js"></script></body></html>
+}</script><script src="analysis-data.js"></script><script src="recommendation.js"></script><script src="motion-data.js"></script><script src="insight-data.js"></script><script src="motion.js"></script><script src="engine.js"></script></body></html>

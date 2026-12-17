@@ -48,7 +48,7 @@ function wipeIntro(){
     requestAnimationFrame(f)})}
 
 /* ---------- count-up ---------- */
-function counts(s){if(LITE)return;$$('[data-count]',s).forEach(el=>{const to=+el.dataset.count,dec=+(el.dataset.dec||0);const host=el.closest('[data-a]');const delay=(host?parseFloat(getComputedStyle(host).getPropertyValue('--d'))||0:0)*1000+150;el.textContent=(0).toFixed(dec);later(()=>{const t0=performance.now();const f=now=>{const p=Math.min(1,Math.max(0,(now-t0)/1400));const e=1-Math.pow(1-p,4);el.textContent=(to*e).toFixed(dec);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)},delay)})}
+function counts(s){if(LITE)return;$$('[data-count]',s).forEach(el=>{const to=+el.dataset.count,dec=+(el.dataset.dec||0);const host=el.closest('[data-a]');const delay=(host?parseFloat(getComputedStyle(host).getPropertyValue('--d'))||0:0)*1000+150;el.textContent=(0).toFixed(dec);later(()=>{const t0=performance.now();const f=now=>{const p=Math.min(1,Math.max(0,(now-t0)/1400));const e=1-Math.pow(1-p,4);el.textContent=(to*e).toLocaleString('ko-KR',{minimumFractionDigits:dec,maximumFractionDigits:dec});if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)},delay)})}
 
 /* ---------- particle fields on dark slides ----------
    dunes: a grain landscape (thousands of dots on drifting sine ridges, lit from the left)
@@ -322,6 +322,7 @@ function fit(){
 }
 addEventListener('resize',fit);fit();
 addEventListener('keydown',e=>{
+  if(e.target.closest?.('[data-int]') && [' ', 'Enter'].includes(e.key))return;
   if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
   else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}
   else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);
