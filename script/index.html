@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><title>대본</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#111113;--ink2:#4a4b50;--ink3:#86878c;--line:#11111324;--go:#ff5a1f}
+html,body{height:100%;overflow:hidden;background:#fff;color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body{display:grid;grid-template-rows:40vh minmax(0,1fr) auto;grid-template-rows:40dvh minmax(0,1fr) auto;height:100vh;height:100dvh;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+/* 위 40%: 장표 */
+#top{position:relative;background:#f4f4f2;border-bottom:1px solid var(--line);overflow:hidden}
+#top iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#top .hit{position:absolute;inset:0;cursor:pointer}
+/* 가운데: 대본 */
+#mid{padding:22px 40px 18px;display:flex;flex-direction:column;min-height:0}
+#head{display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line);white-space:nowrap}
+#num{font-size:38px;font-weight:700;letter-spacing:-.04em;font-feature-settings:"tnum"}#num i{font-style:normal;font-size:22px;font-weight:500;color:var(--ink3);letter-spacing:0}
+#ttl{font-size:22px;font-weight:550;color:var(--ink2);letter-spacing:-.025em;overflow:hidden;text-overflow:ellipsis}
+#box{flex:1;min-height:0;overflow:auto;padding-top:18px}
+#txt{font-size:38px;line-height:1.5;font-weight:550;letter-spacing:-.03em}#txt p+p{margin-top:.42em}
+#txt mark{background:#ffe1d4;color:#b93400;border-radius:8px;padding:0 .2em}#txt .mut{color:var(--ink3)}
+.turn{display:inline-flex;align-items:center;gap:.35em;vertical-align:.06em;margin-left:.3em;padding:.12em .55em .14em;border-radius:99em;background:var(--go);color:#fff;font-size:.74em;font-weight:750;line-height:1.35;white-space:nowrap}
+.turn.end{background:var(--ink)}
+/* 아래: 넘기기 단추 */
+#nav{display:grid;grid-template-columns:minmax(0,32fr) minmax(0,68fr);gap:14px;padding:0 24px calc(20px + env(safe-area-inset-bottom))}
+#nav button{height:clamp(118px,13vh,170px);border:0;border-radius:28px;font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:18px;letter-spacing:-.04em;-webkit-tap-highlight-color:transparent;transition:transform .08s}
+#nav button:active{transform:scale(.97)}#nav svg{width:46px;height:46px;flex:none}
+#nav #prev{background:#e9e9e6;color:var(--ink);font-size:40px;font-weight:700}
+#nav #next{background:var(--go);color:#fff;font-size:56px;font-weight:750;line-height:1.1;justify-content:space-between;padding:0 30px 0 36px}#next svg{width:64px;height:64px}#next div{text-align:left;min-width:0}#next small{display:block;font-size:19px;line-height:1.3;font-weight:550;letter-spacing:-.02em;opacity:.95;margin-top:4px;max-height:2.7em;overflow:hidden;text-wrap:balance}
+#nav #prev:disabled,#nav #next:disabled{background:#f1f1ef;color:#b9b9b6;cursor:default}
+/* 넘어간 순간 알림 */
+#pop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:16px 40px;border-radius:26px;background:var(--go);color:#fff;font-size:84px;font-weight:750;letter-spacing:-.04em;line-height:1.15;opacity:0;pointer-events:none;white-space:nowrap}#pop.b{background:var(--ink)}
+</style></head><body>
+<div id="top"><iframe id="deck" src="../index.html?lite#1" title="발표 장표" tabindex="-1"></iframe><div class="hit" id="hit"></div><div id="pop"></div></div>
+<main id="mid"><div id="head"><span id="num"></span><span id="ttl"></span></div><div id="box"><div id="txt"></div></div></main>
+<div id="nav"><button id="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4L7 12l8 8"/></svg>뒤로</button>
+<button id="next"><div><span id="nl">다음</span><small id="nt"></small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg></button></div>
+<script>
+/* 대본. 한 줄이 한 문단이고, [ ] 안은 아직 채우지 못한 값이다. 장표 순서와 개수가 같아야 한다 */
+const S=[
+['표지',['붐비는 곳 대신, 분위기가 닮은 한적한 곳을 연결하는 서비스를 제안합니다.','발표자 신민석입니다.']],
+['목차',['배경, 분석, 인사이트, A/B 테스트, 솔루션 순서입니다.']],
+['주말 서면은 사람으로 가득합니다',['주말 서면은 사람으로 가득합니다.','토요일 서면역에서 내리는 사람은 평일보다 14% 많습니다. 반대로 망미역은 23% 줄어듭니다.']],
+['20대가 가장 많이 찾은 부산 동네는 서면입니다',['부산시가 공개한 통신사 생활인구를 분석했습니다.','최근 1년 동안 20대가 가장 많이 찾은 동네는 서면입니다. 하루 평균 5,994명으로, 망미1동의 15배입니다.']],
+['작년에 20대가 많이 간 동네에 올해도 많이 갑니다',['작년에 20대가 많이 간 동네에는 올해도 많이 갔습니다.','205개 동의 상관계수는 0.996입니다.']],
+['직장인과 카페가 많은 동네에 20대도 많이 갑니다',['예측모델에서는 직장 인구와 카페 수의 가중치가 가장 컸습니다.','처음 보는 동네로 시험했을 때, 방문 인구 차이의 78%를 설명했습니다.']],
+['인기가 원인인지는 상관관계만으로 알 수 없습니다',['하지만 상관관계만으로는 원인을 알 수 없습니다.','인기가 많아서 가는 것일 수도 있고, 지하철과 카페가 많아서 가는 것일 수도 있습니다.']],
+['방문 인구만 넣고 빼서 인기의 영향을 확인합니다',['그래서 A/B 테스트를 했습니다. 두 화면의 장소와 설명은 똑같고, 동네 이름은 가렸습니다.','B안에만 실제 방문 인구를 넣어, 인기가 선택을 바꾸는지 확인했습니다.']],
+['A/B 테스트 결과',['대학생 [인원]명이 참여했습니다.','방문 인구가 많은 동네를 고른 비율은 A안 [A 비율]%, B안 [B 비율]%입니다.','[결과 해석 한 문장]']],
+['닮은곳은 붐비는 곳과 닮은 한적한 곳을 짝지어 줍니다',['이 결과를 바탕으로 닮은곳을 제안합니다.','가고 싶은 곳과 날짜를 넣으면 얼마나 붐빌지 보여 주고, 분위기가 비슷한 한적한 곳을 골라 줍니다.','서면을 검색하면 망미단길을 추천합니다.']],
+['감사합니다',['사람이 몇 곳에만 몰리지 않고, 부산의 여러 동네로 나뉘게 하겠습니다.','감사합니다.']],
+['출처',['(읽지 않는 장입니다. 질문을 받을 때 씁니다.)']],
+];
+const $=i=>document.getElementById(i),N=S.length,LAST=N-2;let cur=-1;
+const esc=t=>t.replace(/\[(.+?)\]/g,'<mark>$1</mark>');
+function fitText(){const t=$('txt'),b=$('box');let z=Math.min(46,Math.max(30,innerWidth*.046));t.style.fontSize=z+'px';while(b.scrollHeight>b.clientHeight+1&&z>20){z-=1;t.style.fontSize=z+'px'}}
+function show(n,first){
+  n=Math.max(0,Math.min(N-1,n));if(n===cur)return;const back=n<cur;cur=n;const [t,L]=S[n];
+  $('num').innerHTML=`${n+1}<i> / ${N}</i>`;$('ttl').textContent=t;
+  const tail=n<LAST?'<span class="turn">넘김 ▶</span>':n===LAST?'<span class="turn end">발표 끝</span>':'';
+  $('txt').innerHTML=L.map((p,i)=>`<p${n===N-1?' class="mut"':''}>${esc(p)}${i===L.length-1?tail:''}</p>`).join('');
+  $('prev').disabled=n===0;$('next').disabled=n===N-1;$('nl').textContent=n===N-1?'마지막 장':'다음';$('nt').textContent=n<N-1?`${n+2}. ${S[n+1][0]}`:'';
+  $('box').scrollTop=0;fitText();
+  if(!first){$('deck').contentWindow.location.replace(new URL('../index.html?lite#'+(n+1),location.href).href);
+    const p=$('pop');p.textContent=(back?'◀ ':'')+(n+1)+(back?'':' ▶');p.className=back?'b':'';p.getAnimations().forEach(a=>a.cancel());p.animate([{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.55},{opacity:0}],{duration:650})}
+  try{history.replaceState(null,'','#'+(n+1))}catch(e){}
+}
+const go=d=>show(cur+d);
+$('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
+$('hit').onclick=e=>go(e.clientX<innerWidth*.25?-1:1);
+addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(1)}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(-1)}});
+// 마우스 휠: 한 번 굴리면 한 장. 굴림이 멈출 때까지 더 넘기지 않는다
+let lock=0,quiet=0;addEventListener('wheel',e=>{e.preventDefault();const now=performance.now(),idle=now-quiet>160;quiet=now;if(Math.abs(e.deltaY)<4||!idle||now<lock)return;lock=now+350;go(e.deltaY>0?1:-1)},{passive:false});
+let x0=null;addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>80)go(d<0?1:-1)});
+addEventListener('resize',fitText);document.fonts&&document.fonts.ready.then(fitText);
+// 발표 중에 아이패드 화면이 꺼지지 않게 한다
+const awake=()=>{try{navigator.wakeLock&&document.visibilityState==='visible'&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}};addEventListener('click',awake,{once:true});document.addEventListener('visibilitychange',awake);
+const h=parseInt(location.hash.slice(1))||1;show(h-1,h===1);
+</script></body></html>
